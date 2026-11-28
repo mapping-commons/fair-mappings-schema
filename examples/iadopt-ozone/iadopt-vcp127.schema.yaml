@@ -1,0 +1,69 @@
+id: http://example.org/iadopt/schema/vcp127
+name: iadopt_vcp127
+title: I-ADOPT variable, community pattern VCP127 (column content)
+description: >-
+  Minimal LinkML rendering of an I-ADOPT variable that follows VCP127:
+  a Single object of interest (ODP33) and an Entity as matrix.
+  Shape of Variable A (OzoneCV.ttl).
+version: 0.1.0
+license: https://creativecommons.org/publicdomain/zero/1.0/
+see_also:
+  - https://github.com/mabablue/I-ADOPT-patterns-playground/blob/ebf5cc6ebbab80fb432ea5701bd86cd614be1f7a/pattern/domain_patterns/VCP127.md
+  - https://github.com/mabablue/I-ADOPT-patterns-playground/blob/ebf5cc6ebbab80fb432ea5701bd86cd614be1f7a/pattern/ODP33.md
+  - https://github.com/mabablue/I-ADOPT-examples-playground/blob/main/ECV/Atmosphere/OzoneCV.ttl
+prefixes:
+  linkml: https://w3id.org/linkml/
+  iop: https://w3id.org/iadopt/ont/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  ex: http://example.org/iadopt/challenge/
+default_prefix: iop
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Variable:
+    class_uri: iop:Variable
+    tree_root: true
+    slots:
+      - id
+      - label
+      - comment
+      - hasObjectOfInterest
+      - hasMatrix
+      - hasProperty
+      - hasConstraint
+  Constraint:
+    class_uri: iop:Constraint
+    slots:
+      - label
+      - constrains
+
+slots:
+  id:
+    identifier: true
+    range: uriorcurie
+  label:
+    slot_uri: rdfs:label
+  comment:
+    slot_uri: rdfs:comment
+  hasObjectOfInterest:
+    slot_uri: iop:hasObjectOfInterest
+    description: ODP33 (Single) - one entity.
+    range: uriorcurie
+    required: true
+  hasMatrix:
+    slot_uri: iop:hasMatrix
+    range: uriorcurie
+  hasProperty:
+    slot_uri: iop:hasProperty
+    range: uriorcurie
+    required: true
+  hasConstraint:
+    slot_uri: iop:hasConstraint
+    range: Constraint
+    multivalued: true
+    inlined_as_list: true
+  constrains:
+    slot_uri: iop:constrains
+    range: uriorcurie

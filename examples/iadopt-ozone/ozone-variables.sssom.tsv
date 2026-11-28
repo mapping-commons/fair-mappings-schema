@@ -1,0 +1,19 @@
+# curie_map:
+#   actris_vocab: https://vocabulary.actris.nilu.no/actris_vocab/
+#   ex: http://example.org/iadopt/challenge/
+#   iadoptex: https://github.com/mabablue/I-ADOPT-examples-playground/blob/main/ECV/Atmosphere/
+#   iadoptmr: https://github.com/mabablue/I-ADOPT-patterns-playground/blob/main/mapping/
+#   iop: https://w3id.org/iadopt/ont/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   wd: http://www.wikidata.org/entity/
+# mapping_set_id: http://example.org/iadopt/mappings/ozone-variables
+# mapping_set_title: Ozone total column, I-ADOPT VCP127 decomposition to VDP127 decomposition
+# mapping_set_description: Instance-level mappings between Variable A (OzoneCV.ttl) and Variable B (Ozone.ttl). Both files use the IRI ex:O3; the two records are told apart here as ex:O3_VCP127 and ex:O3_VDP127. The object of interest (ozone vs the ratio ozone/area) is not mapped, because SSSOM cannot express a mapping to a composed entity; see vcp127-to-vdp127.transformation.yaml.
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# subject_source: iadoptex:OzoneCV.ttl
+# object_source: iadoptex:Ozone.ttl
+# mapping_date: 2026-11-13
+subject_id	subject_label	subject_type	predicate_id	object_id	object_label	object_type	mapping_justification	curation_rule	comment
+ex:O3_VCP127	Ozone total column molecular content (VCP127)	owl class	skos:exactMatch	ex:O3_VDP127	Ozone total column molecular content (VDP127)	owl class	semapv:ManualMappingCuration	iadoptmr:MR2	Same variable, two decompositions. Holds for the variable as a whole, not slot by slot.
+actris_vocab:columnmolecularcontent	column molecular content	skos concept	skos:narrowMatch	wd:Q108914965	areal number density	skos concept	semapv:ManualMappingCuration		The ACTRIS definition adds the vertical integral from surface to top of atmosphere; in Variable B that part moves into a constraint on area, so the property alone is narrower, not exact.
