@@ -1,0 +1,17 @@
+# Variable B, transcribed from
+# https://github.com/mabablue/I-ADOPT-examples-playground/blob/main/ECV/Atmosphere/Ozone.ttl
+# One deviation: the TTL uses https://www.wikidata.org/data/Q108914965 (the data
+# endpoint); this uses the Wikidata entity IRI http://www.wikidata.org/entity/Q108914965.
+id: http://example.org/iadopt/challenge/O3
+label: "Ozone total column molecular content "
+comment: >-
+  2D field of total amount of O3 molecules per unit area in an atmospheric
+  column extending from the Earth’s surface to the upper edge of the atmosphere.
+hasObjectOfInterest:
+  hasNumerator: http://vocab.nerc.ac.uk/collection/S27/current/CS003171/
+  hasDenominator: http://vocab.nerc.ac.uk/collection/S06/current/S0600146/
+hasMatrix: http://vocab.nerc.ac.uk/collection/S21/current/S21S001/
+hasProperty: http://www.wikidata.org/entity/Q108914965
+hasConstraint:
+  - label: "vertical atmospheric column extent: from Earth's surface to upper atmosphere"
+    constrains: http://vocab.nerc.ac.uk/collection/S06/current/S0600146/

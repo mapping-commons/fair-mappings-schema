@@ -1,0 +1,142 @@
+# ---------------------------------------------------------------------------
+# Specification-level metadata: who made this crosswalk, under which terms,
+# what it relates, and why. These are the fields a registry harvests.
+# ---------------------------------------------------------------------------
+id: http://example.org/iadopt/transforms/vcp127-to-vdp127
+title: I-ADOPT VCP127 (column content) to VDP127 (areal density)
+description: >-
+  Rewrites an I-ADOPT variable decomposed with the Single object-of-interest
+  pattern (ODP33, as used by community pattern VCP127) into the ratio pattern
+  (ODP35, as required by variable design pattern VDP127), following mapping
+  rule MR2. The object of interest becomes the numerator of an asymmetric
+  system. The denominator is area, which VCP127 leaves implicit in the
+  property ("content" = quantity per unit area, PDP127). The vertical column
+  extent moves out of the property and into a constraint on the area.
+version: 0.1.0
+publication_date: 2026-11-27
+license: https://creativecommons.org/publicdomain/zero/1.0/
+mapping_method: semapv:ManualMappingCuration
+documentation: https://github.com/mapping-commons/fair-mappings-schema/tree/main/examples/iadopt-ozone
+implements:
+  - https://github.com/mabablue/I-ADOPT-patterns-playground/blob/ebf5cc6ebbab80fb432ea5701bd86cd614be1f7a/mapping/MR2.md
+# The ORCID is the agent's id and is also given in the Person-only `orcid`
+# field.
+creator:
+  - id: https://orcid.org/0000-0002-7356-1779
+    name: Nicolas Matentzoglu
+    type: Person
+    orcid: 0000-0002-7356-1779
+author:
+  - id: https://orcid.org/0000-0002-7356-1779
+    name: Nicolas Matentzoglu
+    type: Person
+    orcid: 0000-0002-7356-1779
+comments:
+  - >-
+    Valid for total-column variables only. ACTRIS also attaches
+    columnmolecularcontent to partial and stratospheric column variables,
+    whose constraint label would differ.
+  - >-
+    Example data: Variable A is OzoneCV.ttl and Variable B is Ozone.ttl in
+    https://github.com/mabablue/I-ADOPT-examples-playground (ECV/Atmosphere).
+    Running this specification on A yields B.
+  - >-
+    Patterns are pinned to I-ADOPT-patterns-playground commit
+    ebf5cc6ebbab80fb432ea5701bd86cd614be1f7a.
+
+prefixes:
+  iop: https://w3id.org/iadopt/ont/
+  actris_vocab: https://vocabulary.actris.nilu.no/actris_vocab/
+  wd: http://www.wikidata.org/entity/
+  S06: http://vocab.nerc.ac.uk/collection/S06/current/
+  S21: http://vocab.nerc.ac.uk/collection/S21/current/
+  S27: http://vocab.nerc.ac.uk/collection/S27/current/
+  semapv: https://w3id.org/semapv/vocab/
+  iadoptpat: https://github.com/mabablue/I-ADOPT-patterns-playground/blob/main/pattern/
+  iadoptmr: https://github.com/mabablue/I-ADOPT-patterns-playground/blob/main/mapping/
+
+# ---------------------------------------------------------------------------
+# What is being mapped: the two schemas, each identified by name, IRI,
+# version and a location it can be loaded from.
+# ---------------------------------------------------------------------------
+source_schema:
+  name: iadopt_vcp127
+  schema_uri: http://example.org/iadopt/schema/vcp127
+  version: 0.1.0
+  source_file: iadopt-vcp127.schema.yaml
+target_schema:
+  name: iadopt_vdp127
+  schema_uri: http://example.org/iadopt/schema/vdp127
+  version: 0.1.0
+  source_file: iadopt-vdp127.schema.yaml
+
+# ---------------------------------------------------------------------------
+# The rules. Every derivation carries its own description, and the one that
+# carries the pattern change says which rule it implements.
+# ---------------------------------------------------------------------------
+class_derivations:
+  Variable:
+    populated_from: Variable
+    description: One VCP127 variable becomes one VDP127 variable.
+    slot_derivations:
+      id:
+        populated_from: id
+        description: The variable keeps its identifier.
+      label:
+        populated_from: label
+        description: Copied unchanged.
+      comment:
+        populated_from: comment
+        description: Copied unchanged.
+      hasMatrix:
+        populated_from: hasMatrix
+        description: >-
+          Copied unchanged. Both patterns use an entity as matrix (here
+          atmosphere, S21:S21S001).
+      hasProperty:
+        populated_from: hasProperty
+        description: >-
+          Property terms are translated through an explicit lookup table.
+          Unmapped properties come out empty, so the result fails validation
+          instead of silently carrying a property VDP127 does not allow.
+        comments:
+          - >-
+            actris_vocab:columnmolecularcontent skos:narrowMatch
+            wd:Q108914965; the "column" part of the ACTRIS definition is
+            re-expressed by the hasConstraint derivation below.
+        value_mappings:
+          https://vocabulary.actris.nilu.no/actris_vocab/columnmolecularcontent: http://www.wikidata.org/entity/Q108914965
+      hasObjectOfInterest:
+        description: >-
+          The single object of interest (ODP33) becomes an asymmetric ratio
+          system (ODP35): the original entity is the numerator, area is the
+          denominator.
+        implements:
+          - iadoptmr:MR2
+        class_derivations:
+          AsymmetricSystem:
+            populated_from: Variable
+            slot_derivations:
+              hasNumerator:
+                populated_from: hasObjectOfInterest
+                description: The VCP127 object of interest.
+              hasDenominator:
+                value: http://vocab.nerc.ac.uk/collection/S06/current/S0600146/
+                description: >-
+                  Area (S06:S0600146/). A constant, because PDP127 fixes the
+                  base reference entity of an areal density to an area.
+      hasConstraint:
+        description: >-
+          The vertical extent that the ACTRIS property definition carries
+          ("vertical integral from the surface to the top of the atmosphere")
+          becomes an explicit constraint on the denominator.
+        class_derivations:
+          Constraint:
+            populated_from: Variable
+            slot_derivations:
+              label:
+                value: "vertical atmospheric column extent: from Earth's surface to upper atmosphere"
+                description: Constant; correct for total columns only.
+              constrains:
+                value: http://vocab.nerc.ac.uk/collection/S06/current/S0600146/
+                description: The constraint applies to the area.

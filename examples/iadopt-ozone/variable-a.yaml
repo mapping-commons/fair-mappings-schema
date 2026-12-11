@@ -1,0 +1,13 @@
+# Variable A, transcribed from
+# https://github.com/mabablue/I-ADOPT-examples-playground/blob/main/ECV/Atmosphere/OzoneCV.ttl
+id: http://example.org/iadopt/challenge/O3
+label: "Ozone total column molecular content "
+comment: >-
+  2D field of total amount of O3 molecules per unit area in an atmospheric
+  column extending from the Earth’s surface to the upper edge of the atmosphere.
+hasObjectOfInterest: http://vocab.nerc.ac.uk/collection/S27/current/CS003171/
+hasMatrix: http://vocab.nerc.ac.uk/collection/S21/current/S21S001/
+hasProperty: https://vocabulary.actris.nilu.no/actris_vocab/columnmolecularcontent
+hasConstraint:
+  - label: "spatial: total"
+    constrains: https://vocabulary.actris.nilu.no/actris_vocab/columnmolecularcontent

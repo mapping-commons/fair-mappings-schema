@@ -1,0 +1,15 @@
+# curie_map:
+#   iadoptmr: https://github.com/mabablue/I-ADOPT-patterns-playground/blob/main/mapping/
+#   iadoptpat: https://github.com/mabablue/I-ADOPT-patterns-playground/blob/main/pattern/
+#   iop: https://w3id.org/iadopt/ont/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+# mapping_set_id: http://example.org/iadopt/mappings/vdp127-vcp127
+# mapping_set_title: I-ADOPT pattern mappings, areal density (VDP127) and column content (VCP127)
+# mapping_set_description: Pattern-level mappings behind the ozone example. The ODP row is MR2 verbatim. The slot row records the slot correspondence MR2 implies; it is a path (hasObjectOfInterest to hasObjectOfInterest/hasNumerator), which SSSOM can only approximate. vcp127-to-vdp127.transformation.yaml is the executable form.
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_date: 2026-11-13
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	curation_rule	comment
+iadoptpat:VDP127	areal density	skos:exactMatch	iadoptpat:VCP127	column content	semapv:ManualMappingCuration		VDP127 lists VCP127 as its associated community pattern; both are defined as quantity per (unit) area.
+iadoptpat:ODP35	ratio	skos:exactMatch	iadoptpat:ODP33	Single	semapv:ManualMappingCuration	iadoptmr:MR2	MR2. Only holds where the denominator is implied by the property (here area, via PDP127). In general a ratio system is not interchangeable with a single entity.
+iop:hasNumerator	has numerator	skos:relatedMatch	iop:hasObjectOfInterest	has object of interest	semapv:ManualMappingCuration	iadoptmr:MR2	Under MR2, the value of hasObjectOfInterest in VCP127 becomes the value of hasObjectOfInterest/hasNumerator in VDP127. Not exactMatch: SSSOM would assert this about the two properties everywhere.
